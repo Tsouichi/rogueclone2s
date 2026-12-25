@@ -730,6 +730,7 @@ check_up(void)
 		win();
 	} else {
 		cur_level -= 2;
+		rogue_sound("stairs_up");
 		return 1;
 	}
 	return 0;
@@ -748,6 +749,9 @@ add_exp(int e, bool promotion)
 		new_exp = get_exp_level(rogue.exp_points);
 		if (rogue.exp_points > MAX_EXP) {
 			rogue.exp_points = MAX_EXP + 1;
+		}
+		if (promotion && new_exp > rogue.exp) {
+			rogue_sound("levelup");
 		}
 		for (i = rogue.exp + 1; i <= new_exp; i++) {
 			bf[0] = '\0';

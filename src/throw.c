@@ -27,6 +27,7 @@
 #include "ring.h"
 #include "rogue.h"
 #include "room.h"
+#include "sound.h"
 #include "spechit.h"
 #include "throw.h"
 #include "use.h"
@@ -132,7 +133,9 @@ throw_at_monster(object *monster, object *weapon)
 		potion_monster(monster, weapon->which_kind);
 #endif /* ORIGINAL */
 	} else {
-		(void)mon_damage(monster, damage);
+		if (mon_damage(monster, damage)) { /* still alive? */
+			rogue_sound("throw_hit");
+		}
 	}
 	return 1;
 }

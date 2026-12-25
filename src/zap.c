@@ -29,6 +29,7 @@
 #include "room.h"
 #include "save.h"
 #include "score.h"
+#include "sound.h"
 #include "spechit.h"
 #include "use.h"
 #include "zap.h"
@@ -67,6 +68,7 @@ zapp(void)
 		message(mesg[281], 0);
 	} else {
 		wand->class --;
+		rogue_sound("zap");
 		row = rogue.row;
 		col = rogue.col;
 		if (wand->which_kind == MAGIC_MISSILE) {

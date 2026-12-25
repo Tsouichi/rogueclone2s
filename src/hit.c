@@ -70,6 +70,7 @@ mon_hit(object *monster, char *other, bool flame)
 	}
 
 	if (!rand_percent(hit_chance)) {
+		rogue_sound("monster_miss");
 		if (!fight_monster) {
 			utf8_int8_t tmp_message[MAX_MESG_BUFFER_SIZE];
 			int written =
@@ -85,6 +86,7 @@ mon_hit(object *monster, char *other, bool flame)
 		}
 		return;
 	}
+	rogue_sound("monster_hit");
 	if (!fight_monster) {
 		utf8_int8_t tmp_message[MAX_MESG_BUFFER_SIZE];
 		int written =
@@ -304,6 +306,7 @@ mon_damage(object *monster, int damage)
 		mvaddch_rogue(row, col, get_dungeon_char(row, col));
 
 		fight_monster = 0;
+		rogue_sound("kill");
 		cough_up(monster);
 		mn = mon_name(monster);
 		snprintf(hit_message + strlen(hit_message),

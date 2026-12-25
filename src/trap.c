@@ -26,6 +26,7 @@
 #include "room.h"
 #include "save.h"
 #include "score.h"
+#include "sound.h"
 #include "spechit.h"
 #include "trap.h"
 #include "use.h"
@@ -71,6 +72,7 @@ trap_player(short row, short col)
 		message(mesg[228], 1);
 		return;
 	}
+	rogue_sound("trap");
 	switch (t) {
 	case TRAP_DOOR:
 		trap_door = true;

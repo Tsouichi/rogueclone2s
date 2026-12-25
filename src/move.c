@@ -29,6 +29,7 @@
 #include "rogue.h"
 #include "room.h"
 #include "score.h"
+#include "sound.h"
 #include "trap.h"
 #include "use.h"
 
@@ -404,12 +405,14 @@ check_hunger(bool messages_only)
 	if (rogue.moves_left == HUNGRY) {
 		(void)strncpy(hunger_str, mesg[71], HUNGER_STR_SIZE - 1);
 		hunger_str[HUNGER_STR_SIZE - 1] = '\0';
+		rogue_sound("hungry");
 		message(mesg[72], 0);
 		print_stats(STAT_HUNGER);
 	}
 	if (rogue.moves_left == WEAK) {
 		(void)strncpy(hunger_str, mesg[73], HUNGER_STR_SIZE - 1);
 		hunger_str[HUNGER_STR_SIZE - 1] = '\0';
+		rogue_sound("hungry");
 		message(mesg[74], 1);
 		print_stats(STAT_HUNGER);
 	}
@@ -418,6 +421,7 @@ check_hunger(bool messages_only)
 			(void)strncpy(hunger_str, mesg[75],
 			    HUNGER_STR_SIZE - 1);
 			hunger_str[HUNGER_STR_SIZE - 1] = '\0';
+			rogue_sound("hungry");
 			message(mesg[76], 1);
 			print_stats(STAT_HUNGER);
 		}

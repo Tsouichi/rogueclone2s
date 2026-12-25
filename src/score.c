@@ -30,6 +30,7 @@
 #include "ring.h"
 #include "rogue.h"
 #include "score.h"
+#include "sound.h"
 
 char *score_file = ".rogue.scores";
 
@@ -74,6 +75,7 @@ killed_by(object *monster, short other)
 	md_ignore_signals();
 
 	if (other != QUIT) {
+		rogue_sound("death");
 		rogue.gold = ((rogue.gold * 9) / 10);
 	}
 

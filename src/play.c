@@ -36,6 +36,7 @@
 #include "room.h"
 #include "save.h"
 #include "score.h"
+#include "sound.h"
 #include "throw.h"
 #include "trap.h"
 #include "use.h"
@@ -51,6 +52,17 @@ extern char hit_message[];
 extern bool wizard, trap_door;
 extern char *error_file;
 extern bool save_is_interactive;
+
+/*
+ * reject_command
+ * 知らないコマンドが打たれたことを知らせる
+ */
+static void
+reject_command(void)
+{
+	rogue_sound("bad_key");
+	message(unknown_command, 0);
+}
 
 /*
  * play_level
@@ -242,28 +254,28 @@ play_level(void)
 			if (wizard) {
 				inventory(&level_objects, ALL_OBJECTS);
 			} else {
-				message(unknown_command, 0);
+				reject_command();
 			}
 			break;
 		case CTRL('S'):
 			if (wizard) {
 				draw_magic_map();
 			} else {
-				message(unknown_command, 0);
+				reject_command();
 			}
 			break;
 		case CTRL('T'):
 			if (wizard) {
 				show_traps();
 			} else {
-				message(unknown_command, 0);
+				reject_command();
 			}
 			break;
 		case CTRL('O'):
 			if (wizard) {
 				show_objects();
 			} else {
-				message(unknown_command, 0);
+				reject_command();
 			}
 			break;
 		case CTRL('A'):
@@ -274,14 +286,14 @@ play_level(void)
 			if (wizard) {
 				new_object_for_wizard();
 			} else {
-				message(unknown_command, 0);
+				reject_command();
 			}
 			break;
 		case CTRL('M'):
 			if (wizard) {
 				show_monsters();
 			} else {
-				message(unknown_command, 0);
+				reject_command();
 			}
 			break;
 		case 'S':
@@ -292,7 +304,7 @@ play_level(void)
 			break;
 		case CTRL('X'):
 			if (!wizard) {
-				message(unknown_command, 0);
+				reject_command();
 				break;
 			}
 			draw_magic_map();
@@ -322,7 +334,7 @@ play_level(void)
 			ch = cmd = oldcmd;
 			goto CH;
 		default:
-			message(unknown_command, 0);
+			reject_command();
 			break;
 		}
 	}

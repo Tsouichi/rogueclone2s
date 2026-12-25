@@ -30,6 +30,7 @@
 #include "rogue.h"
 #include "room.h"
 #include "score.h"
+#include "sound.h"
 #include "spechit.h"
 #include "use.h"
 
@@ -476,6 +477,7 @@ m_confuse(object *monster)
 	}
 	if (rand_percent(55)) {
 		monster->m_flags &= (~CONFUSES);
+		rogue_sound("medusa");
 		messagenf(80, 1, mesg[209], mon_name(monster));
 		confuse();
 		return 1;
@@ -544,6 +546,7 @@ flame_broil(object *monster)
 			}
 		}
 	}
+	rogue_sound("flame");
 	if ((!blind) && (!rogue_is_around(monster->row, monster->col))) {
 		row = monster->row;
 		col = monster->col;

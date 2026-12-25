@@ -28,6 +28,7 @@
 #include "object.h"
 #include "pack.h"
 #include "rogue.h"
+#include "sound.h"
 
 #define CTRL(c) ((c) & 037)
 
@@ -488,8 +489,10 @@ save_screen(void)
 void
 sound_bell(void)
 {
-	putchar(7);
-	fflush(stdout);
+	if (!rogue_sound("bad_key")) {
+		putchar(7);
+		fflush(stdout);
+	}
 }
 
 /*

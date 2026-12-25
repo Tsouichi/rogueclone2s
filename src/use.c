@@ -31,6 +31,7 @@
 #include "rogue.h"
 #include "room.h"
 #include "save.h"
+#include "sound.h"
 #include "use.h"
 
 short halluc = 0;
@@ -70,6 +71,7 @@ quaff(void)
 		message(mesg[233], 0);
 		return;
 	}
+	rogue_sound("quaff");
 	switch (obj->which_kind) {
 	case INCREASE_STRENGTH:
 		message(mesg[234], 0);
@@ -184,6 +186,7 @@ read_scroll(void)
 		message(mesg[247], 0);
 		return;
 	}
+	rogue_sound("read");
 	switch (obj->which_kind) {
 	case SCARE_MONSTER:
 		message(mesg[248], 0);
@@ -382,6 +385,7 @@ eat(void)
 		message(mesg[264], 0);
 		return;
 	}
+	rogue_sound("eat");
 	if ((obj->which_kind == FRUIT) || rand_percent(60)) {
 		moves = get_rand(900, 1100);
 		if (obj->which_kind == RATION) {

@@ -24,6 +24,7 @@
 #include "pack.h"
 #include "ring.h"
 #include "rogue.h"
+#include "sound.h"
 #include "use.h"
 
 char *curse_message = mesg[85];
@@ -99,6 +100,7 @@ pick_up(int row, int col, short *status)
 		dungeon[row][col] &= ~(OBJECT);
 		take_from_pack(obj, &level_objects);
 		print_stats(STAT_GOLD);
+		rogue_sound("gold");
 		return obj; /* obj will be free_object()ed in one_move_rogue()
 			     */
 	}
@@ -110,6 +112,7 @@ pick_up(int row, int col, short *status)
 	take_from_pack(obj, &level_objects);
 	obj = add_to_pack(obj, &rogue.pack, 1);
 	obj->picked_up = 1;
+	rogue_sound("pickup");
 	return obj;
 }
 
