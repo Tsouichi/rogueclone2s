@@ -34,6 +34,7 @@
 #include "rogue.h"
 #include "save.h"
 #include "score.h"
+#include "sound.h"
 
 utf8_int8_t login_name[MAX_USER_NAME_LENGTH];
 utf8_int8_t *nick_name = "";
@@ -107,6 +108,7 @@ init(int argc, char *argv[])
 	}
 
 	start_window();
+	init_sound();
 	init_curses = true;
 	md_heed_signals();
 
